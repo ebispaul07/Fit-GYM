@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base page styles ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #0b0f19;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(249, 115, 22, 0.35);
+  color: #fff;
+}
+
+/* Athletic display font for headings and numbers */
+.font-gym {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Hero elements start hidden so Anime.js can reveal them */
+.hero-animate {
+  opacity: 0;
+}
+
+/* Clip each headline line so words slide up from behind a mask */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.reveal-word {
+  display: inline-block;
+  transform: translateY(110%);
+  will-change: transform;
+}
+
+/* Orange-to-amber gradient text for gym highlights */
+.text-gradient-gym {
+  background: linear-gradient(90deg, #f97316, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cyan gradient text for pool highlights */
+.text-gradient-pool {
+  background: linear-gradient(90deg, #06b6d4, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint grid texture used behind sections */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---------- Infinite ticker strip ---------- */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 32s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Rotating gradient border for the membership card ---------- */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animated-border {
+  position: relative;
+  border-radius: 1.75rem;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(249, 115, 22, 0.05) 0%,
+    #f97316 12%,
+    rgba(6, 182, 212, 0.05) 30%,
+    #06b6d4 50%,
+    rgba(249, 115, 22, 0.05) 70%,
+    rgba(249, 115, 22, 0.05) 100%
+  );
+  animation: border-spin 6s linear infinite;
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* ---------- Light sweep across the digital pass ---------- */
+.pass-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.09) 45%,
+    rgba(255, 255, 255, 0.02) 55%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: shine-sweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shine-sweep {
+  0% {
+    background-position: 150% 0;
+  }
+  60%,
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------- Dark form controls inside the enroll modal ---------- */
+.form-control.gym-input,
+.form-select.gym-input {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  border-radius: 0.85rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control.gym-input::placeholder {
+  color: #64748b;
+}
+
+.form-control.gym-input:focus,
+.form-select.gym-input:focus {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(249, 115, 22, 0.7);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+  color: #f8fafc;
+}
+
+.form-control.gym-input.is-invalid {
+  border-color: #f43f5e;
+}
+
+.form-select.gym-input option {
+  background-color: #131a2a;
+}
+
+.form-check-input.gym-check {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+.form-check-input.gym-check:checked {
+  background-color: #f97316;
+  border-color: #f97316;
+}
+
+.form-check-input.gym-check:focus {
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+}
+
+/* Thin custom scrollbar for the modal body */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+/* ---------- Spotlight card: soft glow that follows the cursor ---------- */
+.spotlight-card {
+  --spot-color: rgba(249, 115, 22, 0.16);
+  position: relative;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* Glowing border that lights up near the cursor */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.55),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-pool {
+  --spot-color: rgba(6, 182, 212, 0.18);
+}
+
+/* ---------- Hero headline letters react to cursor proximity ---------- */
+.hero-letter {
+  display: inline-block;
+  transition: transform 0.18s ease-out, text-shadow 0.25s ease;
+  will-change: transform;
+}
+
+/* Splash ink fades out while the hero (with its own glow cursor) is on screen */
+.splash-cursor {
+  transition: opacity 0.6s ease;
+}
+
+html.hero-in-view .splash-cursor {
+  opacity: 0;
+}
+
+/* Let the holo cards fill their slot instead of using a fixed pixel width */
+.holo-card.holo-fill {
+  display: block;
+  width: 100%;
+}
+
+/* Respect visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-animate {
+    opacity: 1;
+  }
+
+  .reveal-word {
+    transform: none;
+  }
+}
